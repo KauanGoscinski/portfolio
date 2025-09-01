@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">Sobre Mim</a></li>
+            <li><a href="formacao.html">Formação</a></li>
+            <li><a href="https://github.com/KauanGoscinski" target="_blank">Portfólio</a></li>
+            <li><a href="contato.html" class="active">Contato</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Entre em Contato</h1>
+        <p>Vamos conversar sobre oportunidades e projetos</p>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Fale Comigo</h2>
+            <p>Estou sempre aberto a novas oportunidades de aprendizado, 
+               projetos interessantes e networking profissional. 
+               Use o formulário abaixo para entrar em contato comigo!</p>
+        </section>
+
+        <section class="intro">
+            <form id="contatoForm">
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto:</label>
+                    <input type="text" id="assunto" name="assunto" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" required 
+                              placeholder="Digite aqui sua mensagem..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <h3>📧 E-mail</h3>
+                <p>kauan.goscinski@gmail.com</p>
+            </div>
+            
+            <div class="card">
+                <h3>💼 LinkedIn</h3>
+                <p>linkedin.com/in/kauangoscinski/</p>
+            </div>
+            
+            <div class="card">
+                <h3>💻 GitHub</h3>
+                <p>github.com/KauanGoscinski</p>
+            </div>
+        </section>
+
+        <section class="intro">
+            <h2>Vamos trabalhar juntos!</h2>
+            <p>Estou sempre em busca de novos desafios e oportunidades de crescimento. 
+               Se você tem um projeto interessante ou uma oportunidade de trabalho, 
+               não hesite em me contatar. Vamos criar algo incrível juntos!</p>
+        </section>
+    </main>
+
+    <script>
+        // JavaScript simples para o formulário
+        document.getElementById('contatoForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Previne o envio real do formulário
+            
+            // Obtém os valores dos campos
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Validação simples
+            if (!nome || !email || !assunto || !mensagem) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+            
+            // Simula o envio da mensagem
+            alert('Mensagem enviada com sucesso! Obrigado pelo contato, ' + nome + '!');
+            
+            // Limpa o formulário
+            this.reset();
+        });
+        
+        // Validação em tempo real do email
+        document.getElementById('email').addEventListener('input', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            // Muda a cor da borda conforme a validação
+            if (email && !emailRegex.test(email)) {
+                this.style.borderColor = '#ff4757';
+                this.style.backgroundColor = '#ffe6e6';
+            } else {
+                this.style.borderColor = '#ddd';
+                this.style.backgroundColor = '#fff';
+            }
+        });
+    </script>
+</body>
+</html>
